@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title></title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="font-medium">
+    <div class="app-shell">
+        <header class="app-header">
+            <div>
+                <p class="eyebrow">Oshikatsu Diary</p>
+                <h1>推し活メモ</h1>
+            </div>
+            <button class="icon-button" type="button" data-page-link="settings" aria-label="設定を開く">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+        </header>
+
+        <main class="page-stack">
+            <section id="page-home" class="page is-active" data-page="home" aria-labelledby="home-title">
+                <div class="section-title">
+                    <h2 id="home-title">ホーム</h2>
+                    <span id="todayLabel" class="soft-label"></span>
+                </div>
+                <div id="oshiChips" class="chip-row" aria-label="推し切り替え"></div>
+                <article id="homeProfile" class="profile-card"></article>
+
+                <section class="content-block">
+                    <div class="block-heading">
+                        <h3>今日の予定</h3>
+                        <i class="fa-regular fa-calendar-check"></i>
+                    </div>
+                    <div id="todaySchedules" class="stack-list"></div>
+                </section>
+            </section>
+
+            <section id="page-register" class="page" data-page="register" aria-labelledby="register-title">
+                <div class="section-title">
+                    <h2 id="register-title">登録</h2>
+                    <span class="soft-label">新しい思い出を追加</span>
+                </div>
+
+                <article class="form-card">
+                    <div class="block-heading">
+                        <h3>推し登録</h3>
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <form id="oshiForm" class="form-grid">
+                        <label>名前
+                            <input type="text" name="name">
+                        </label>
+                        <label>誕生日
+                            <input type="date" name="birthday">
+                        </label>
+                        <label>グループ名
+                            <input type="text" name="groupName">
+                        </label>
+                        <label>メンバーカラー
+                            <input type="color" name="memberColor" value="#f5a9c8">
+                        </label>
+                        <label class="file-field">アイコン写真
+                            <input type="file" name="icon" accept="image/*">
+                        </label>
+
+                        <button class="primary-button" type="submit">
+                            <i class="fa-solid fa-plus"></i>
+                            保存する
+                        </button>
+                    </form>
+                </article>
+
+                <article class="form-card">
+                    <div class="block-heading">
+                        <h3>予定登録</h3>
+                        <i class="fa-regular fa-calendar-plus"></i>
+                    </div>
+
+                    <form id="scheduleForm" class="form-grid">
+                        <label>推し
+                            <select name="oshiId" data-oshi-select required></select>
+                        </label>
+                        <label>
+                            日にち
+                            <input type="date" name="date">
+                        </label>
+                        <label>
+                            時間
+                            <input type="time" name="time">
+                        </label>
+                        <label>
+                            予定タイトル
+                            <input type="text" name="title" placeholder="例: 配信、ライブ">
+                        </label>
+                        <label class="wide">
+                            メモ
+                            <input type="text" name="memo" placeholder="持ち物、URLなど">
+                        </label>
+                        
+                        <button class="primary-button" type="submit">
+                            <i class="fa-solid fa-plus"></i>
+                            予定を保存
+                        </button>
+                    </form>
+                </article>
+
+                <article class="form-card">
+                    <div class="block-heading">
+                        <h3>グッズ購入登録</h3>
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+
+                    <form id="goodsForm" class="form-grid">
+                        <label>
+                            推し
+                            <select name="oshiId" data-oshi-select required></select>
+                        </label>
+                        <label>
+                            グッズ名
+                            <input type="text" name="name" placeholder="例: アクリルスタンド">
+                        </label>
+                        <label>
+                            金額
+                            <input type="number" name="price" min="0" inputmode="numeric" placeholder="2500">
+                        </label>
+                        <label>
+                            購入日
+                            <input type="date" name="purchaseDate">
+                        </label>
+                        <label class="wide">
+                            メモ
+                            <input type="text" name="memo" placeholder="例: 会場限定">
+                        </label>
+                        
+                        <button class="primary-button" type="submit">
+                            <i class="fa-solid fa-plus"></i>
+                            グッズを保存
+                        </button>
+                    </form>
+                </article>
+            </section>
+
+            <section id="page-goods" class="page" data-page="goods" aria-labelledby="goods-title">
+                <div class="section-title">
+                    <h2 id="goods-title">グッズ</h2>
+                    <span class="soft-label">購入管理</span>
+                </div>
+                <div class="filter-bar">
+                    <label>
+                        推し
+                        <select id="goodsOshiFilter"></select>
+                    </label>
+                    <label>
+                        月
+                        <input id="goodsMonthFilter" type="month">
+                    </label>
+                </div>
+                
+                <div id="goodsSummary" class="summary-grid"></div>
+                <div id="goodsList" class="stack-list"></div>
+            </section>
+
+            <section id="page-calendar" class="page" data-page="calendar" aria-labelledby="calendar-title">
+                <div class="section-title">
+                    <h2 id="calendar-title">カレンダー</h2>
+                    <span class="soft-label">予定と一言メモ</span>
+                </div>
+
+                <div class="calendar-toolbar">
+                    <button class="icon-button" id="prevMonthBtn" type="button" aria-label="前月">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <strong id="calendarMonthTitle"></strong>
+                    <button class="icon-button" id="nextMonthBtn" type="button" aria-label="次月">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <div id="calendarList" class="calendar-list"></div>
+            </section>
+
+            <section id="page-records" class="page" data-page="records" aria-labelledby="records-title">
+                <div class="section-title">
+                    <h2 id="calendar-title">記録</h2>
+                    <span class="soft-label">感想を自由に残す</span>
+                </div>
+
+                <article class="memo-card">
+                    <form id="recordForm">
+                        <div class="filter-bar compact">
+                            <label>
+                                推し<select name="oshiId" data-oshi-select></select>
+                            </label>
+                            <label>
+                                カテゴリ
+                                <select name="category">
+                                    <option value="現場記録">現場記録</option>
+                                    <option value="TV感想">TV感想</option>
+                                    <option value="配信感想">配信感想</option>
+                                    <option value="雑誌感想">雑誌感想</option>
+                                    <option value="その他">その他</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div id="recordBody" class="note-input" contenteditable="true" data-placeholder="今日の気持ちをそのまま書く"></div>
+                        
+                        <div class="media-inputs">
+                            <label>
+                                <i class="fa-regular fa-image"></i>
+                                写真
+                                <input type="file" name="photo" accept="image/*">
+                            </label>
+                            <label>
+                                <i class="fa-solid fa-video"></i>
+                                動画
+                                <input type="file" name="video" accept="video/*">
+                            </label>
+                        </div>
+
+                        <button class="primary-button" type="submit">
+                            <i class="fa-solid fa-bookmark"></i>
+                            記録を保存
+                        </button>
+                    </form>
+                </article>
+                
+                <div id="recordList" class="record-list"></div>
+            </section>
+
+            <section id="page-settings" class="page" data-page="settings" aria-labelledby="settings-title">
+                <div class="section-title">
+                    <h2 id="calendar-title">設定</h2>
+                    <span class="soft-label">見た目を調整</span>
+                </div>
+
+                <article class="settings-card">
+                    <div class="setting-row">
+                        <div>
+                            <h3>ダークモード</h3>
+                            <p>夜でも見やすい色に切り替えます。</p>
+                        </div>
+
+                        <label class="switch">
+                            <input id="darkModeToggle" type="checkbox">
+                            <span></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row vertical">
+                        <div>
+                            <h3>フォントサイズ</h3>
+                            <p>読みやすい大きさを選べます。</p>
+                        </div>
+
+                        <div id="fontSizeGroup" class="segmented">
+                            <button type="button" data-font-size="small">小</button>
+                            <button type="button" data-font-size="medium">中</button>
+                            <button type="button" data-font-size="large">大</button>
+                        </div>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="メインナビゲーション">
+        <button class="nav-item is-active" type="button" data-page-link="home">
+            <i class="fa-solid fa-house"></i>
+            <span>トップ</span>
+        </button> 
+        <button class="nav-item" type="button" data-page-link="register">
+            <i class="fa-solid fa-plus"></i>
+            <span>登録</span>
+        </button> 
+        <button class="nav-item" type="button" data-page-link="goods">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span>グッズ</span>
+        </button> 
+        <button class="nav-item" type="button" data-page-link="calendar">
+            <i class="fa-regular fa-calendar"></i>
+            <span>カレンダー</span>
+        </button> 
+        <button class="nav-item" type="button" data-page-link="records">
+            <i class="fa-regular fa-note-sticky"></i>
+            <span>記録</span>
+        </button> 
+        <button class="nav-item" type="button" data-page-link="settings">
+            <i class="fa-solid fa-gear"></i>
+            <span>設定</span>
+        </button> 
+    </nav>
+
+    <script src="./js/storage.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/navigation.js"></script>
+    <script src="./js/oshi.js"></script>
+    <script src="./js/schedules.js"></script>
+    <script src="./js/goods.js"></script>
+    <script src="./js/calendar.js"></script>
+    <script src="./js/records.js"></script>
+    <script src="./js/settings.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+</html>
