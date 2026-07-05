@@ -10,7 +10,7 @@ const CalendarFeature = {
         });
         document.getElementById("nextMonthBtn").addEventListener("click", () => {
             this.currentMonth = new Date(this.currentMonth.getFullYear(),
-        this.currentMonth() + 1, 1);
+        this.currentMonth.getMonth() + 1, 1);
         this.render();
         });
     },
